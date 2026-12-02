@@ -2,44 +2,25 @@
    01. VARIABLES GENERALES Y TEMAS
    ================================================== */
 
-/* Modo claro */
-
 :root {
-
-  /* Identidad visual */
-
-  --color-principal: #17344b;
-  --color-enlace: #35658a;
-  --color-titulo: #17344b;
-  --color-activo: #35658a;
-
-  /* Colores generales */
-
-  --color-fondo: #f6f8fa;
+  --color-fondo: #ffffff;
   --color-texto: #24292f;
+  --color-titulo: #17344b;
+  --color-enlace: #0969da;
   --color-borde: #d8dee4;
-  --color-borde-suave: #d8dee4;
+  --color-borde-suave: #ddd;
   --color-borde-interfaz: #8b949e;
-  --color-secundario: #64748b;
-
-  /* Tarjetas y botones */
-
+  --color-secundario: #57606a;
   --color-tarjeta: #ffffff;
   --color-boton: #17344b;
   --color-boton-texto: #ffffff;
+  --color-activo: #0969da;
   --color-foco: #58a6ff;
 
-  /* Sombras */
-
-  --sombra-tarjeta:
-    0 6px 18px rgba(23, 52, 75, 0.10);
-
-  /* Espaciado general */
+  --sombra-tarjeta: 0 6px 18px rgba(23, 52, 75, 0.09);
 
   --espacio-horizontal: 25px;
   --ancho-texto-minimo: 260px;
-
-  /* Dimensiones de tarjetas */
 
   --radio-tarjeta-perfil: 10px;
   --radio-tarjeta-cv: 18px;
@@ -47,46 +28,26 @@
   --espacio-tarjeta-perfil: 18px;
   --espacio-tarjeta-cv: 28px;
 
-  /* Dimensiones de imágenes */
-
   --tamano-foto-perfil: 150px;
   --tamano-icono-herramienta: 45px;
   --tamano-icono-ia: 38px;
   --ancho-imagen-investigacion: 190px;
-
 }
 
-
-/* Modo oscuro */
-
 html[data-theme="dark"] {
-
-  /* Identidad visual */
-
-  --color-principal: #79c0ff;
-  --color-enlace: #79c0ff;
-  --color-titulo: #79c0ff;
-  --color-activo: #58a6ff;
-  --color-enlace-oscuro: #79c0ff;
-
-  /* Colores generales */
-
   --color-fondo: #0d1117;
   --color-texto: #e6edf3;
+  --color-titulo: #e6edf3;
+  --color-enlace: #79c0ff;
   --color-borde: #30363d;
   --color-borde-suave: #30363d;
   --color-secundario: #a0aab5;
-
-  /* Tarjetas y botones */
-
   --color-tarjeta: #161b22;
   --color-boton: #245b80;
+  --color-activo: #58a6ff;
+  --color-enlace-oscuro: #79c0ff;
 
-  /* Sombras */
-
-  --sombra-tarjeta:
-    0 6px 18px rgba(0, 0, 0, 0.40);
-
+  --sombra-tarjeta: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
 
@@ -232,7 +193,7 @@ html[data-theme="dark"] img[src$="openai.svg"] {
 
 .bloque-texto {
   flex: 1;
-  min-width: var(--ancho-texto-minimo);
+  min-width: min(100%, var(--ancho-texto-minimo));
 }
 
 .bloque-texto .bloque-titulo {
@@ -259,20 +220,174 @@ html[data-theme="dark"] img[src$="openai.svg"] {
 
 .perfil-intereses {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 15px;
-  margin: 20px 0 30px 0;
+  margin: 20px 0 15px;
 }
 
+
+/* Tarjetas seleccionables */
+
 .tarjeta-interes {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 115px;
+
   border: 1px solid var(--color-borde-interfaz);
   border-radius: var(--radio-tarjeta-perfil);
   padding: var(--espacio-tarjeta-perfil);
+
+  background: var(--color-tarjeta);
+  color: var(--color-texto);
+
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
-.perfil-icono {
+
+/* Iconos */
+
+.tarjeta-interes .perfil-icono {
+  display: block;
   font-size: 30px;
-  margin-bottom: 10px;
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+
+
+/* Título de las tarjetas */
+
+.tarjeta-interes strong {
+  font-weight: 600;
+}
+
+
+/* Tarjeta seleccionada */
+
+.tarjeta-interes.activa {
+  border-color: var(--color-activo);
+  box-shadow: 0 0 0 1px var(--color-activo);
+  background: rgba(9, 105, 218, 0.05);
+}
+
+.tarjeta-interes.activa strong {
+  color: var(--color-activo);
+}
+
+
+/* Navegación mediante teclado */
+
+.tarjeta-interes:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 4px;
+}
+
+
+/* Panel dinámico */
+
+.perfil-panel {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta-perfil);
+
+  background: var(--color-tarjeta);
+  color: var(--color-texto);
+
+  padding: 22px;
+  margin: 0 0 30px;
+}
+
+
+/* Ocultar paneles no seleccionados */
+
+.panel-interes[hidden] {
+  display: none !important;
+}
+
+
+/* Encabezado del panel */
+
+.perfil-panel .panel-interes h3 {
+  font-family: inherit;
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0 0 14px;
+  border: none;
+}
+
+
+/* Descripción del área */
+
+.perfil-panel .panel-interes p {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.65;
+  margin: 0 0 20px;
+}
+
+
+/* Título de las líneas de interés */
+
+.interes-etiqueta-titulo {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-secundario);
+  margin-bottom: 12px;
+}
+
+
+/* Contenedor de etiquetas */
+
+.interes-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+
+/* Etiquetas individuales */
+
+.interes-etiquetas span {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background: var(--color-fondo);
+  color: var(--color-secundario);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+
+/* Áreas de interés en modo oscuro */
+
+html[data-theme="dark"] .tarjeta-interes.activa {
+  background: rgba(88, 166, 255, 0.08);
+}
+
+html[data-theme="dark"] .tarjeta-interes.activa strong {
+  color: var(--color-activo) !important;
+}
+
+html[data-theme="dark"] .interes-etiquetas span {
+  color: var(--color-secundario) !important;
 }
 
 
@@ -594,7 +709,7 @@ html[data-theme="dark"] .pub-sidebar {
 
 html[data-theme="dark"] .pub-sidebar a:hover,
 html[data-theme="dark"] .pub-sidebar a.active {
-  color: var(--color-activo);
+  color: var(--color-activo) !important;
 }
 
 html[data-theme="dark"] .pub-sidebar a.active {
@@ -625,6 +740,46 @@ hr.investigacion-separador {
 /* ==================================================
    08. DISEÑO RESPONSIVO Y DESPLAZAMIENTO
    ================================================== */
+
+/* Mi perfil */
+
+@media (max-width: 540px) {
+
+  .perfil-intereses {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .tarjeta-interes {
+    min-height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .tarjeta-interes .perfil-icono {
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .perfil-panel {
+    padding: 18px;
+  }
+
+  .perfil-panel .panel-interes h3 {
+    font-size: 17px;
+  }
+
+  .perfil-ia {
+    flex-wrap: wrap;
+  }
+
+  .perfil-ia-texto {
+    flex-basis: 100%;
+  }
+
+}
+
 
 /* Currículum vitae */
 
@@ -717,43 +872,39 @@ hr.investigacion-separador {
 
 .pub-filter {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
-  margin: 20px 0 30px;
+  margin: 20px 0 25px;
+  padding: 15px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  background: var(--color-tarjeta);
 }
-
-
-/* Etiqueta del filtro */
 
 .pub-filter label {
   font-size: 14px;
   font-weight: 600;
+  color: var(--color-texto);
 }
 
-
-/* Selector de publicaciones */
-
 .pub-filter select {
-  box-sizing: border-box;
-  width: 340px;
+  flex: 1;
+  min-width: 0;
   max-width: 100%;
-  padding: 10px 14px;
+  padding: 9px 12px;
 
   font-family: inherit;
   font-size: 14px;
 
-  color: var(--color-texto);
-  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde-interfaz);
+  border-radius: 6px;
 
-  border: 1px solid var(--color-borde);
-  border-radius: 8px;
+  background: var(--color-fondo);
+  color: var(--color-texto);
 
   cursor: pointer;
 }
-
-
-/* Interacción con el selector */
 
 .pub-filter select:hover {
   border-color: var(--color-activo);
@@ -765,29 +916,28 @@ hr.investigacion-separador {
 }
 
 
-/* Ocultar elementos que no corresponden al filtro */
+/* Elementos ocultos mediante el filtro */
 
-.pub-content > [hidden],
-.pub-layout .pub-sidebar[hidden],
-.pub-filter[hidden] {
+.pub-layout [hidden] {
   display: none !important;
 }
 
 
-/* Aprovechar el ancho al seleccionar una categoría */
+/* Distribución cuando se selecciona un tipo */
 
 .pub-layout.pub-layout-filtrado {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.pub-layout.pub-layout-filtrado .pub-sidebar {
+  display: none;
+}
 
-/* Adaptación a dispositivos móviles */
-
-@media (max-width: 760px) {
+@media (max-width: 540px) {
 
   .pub-filter {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   .pub-filter select {
@@ -801,204 +951,105 @@ hr.investigacion-separador {
    10. IDENTIDAD VISUAL Y EFECTOS
    ================================================== */
 
-
-/* --------------------------------------------------
-   10.1. COLORES GENERALES
-   -------------------------------------------------- */
-
-html,
-body {
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-}
-
-.markdown-body {
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-}
-
-.markdown-body a {
-  color: var(--color-enlace);
-}
-
-
-/* --------------------------------------------------
-   10.2. MENÚ PRINCIPAL
-   -------------------------------------------------- */
-
-/* Enlaces del menú */
+/* Menú principal: enlace activo */
 
 .site-nav .site-nav-main > a {
-  position: relative;
-
-  color: var(--color-texto) !important;
-
-  font-weight: 500;
+  padding: 5px 0;
+  border-bottom: 2px solid transparent;
   text-decoration: none;
-
-  padding: 8px 0;
-
-  border-bottom: 3px solid transparent;
-
   transition:
     color 0.2s ease,
     border-color 0.2s ease;
 }
 
-
-/* Efecto al pasar el cursor */
-
 .site-nav .site-nav-main > a:hover {
-  color: var(--color-enlace) !important;
+  color: var(--color-enlace);
+  border-bottom-color: var(--color-enlace);
   text-decoration: none;
-  border-bottom-color: var(--color-borde);
 }
 
-
-/* Página actualmente seleccionada */
-
-.site-nav .site-nav-main > a.nav-active {
-  color: var(--color-enlace) !important;
+.site-nav .site-nav-main > a.nav-active,
+.site-nav .site-nav-main > a[aria-current="page"] {
+  color: var(--color-enlace);
   font-weight: 600;
   border-bottom-color: var(--color-enlace);
 }
 
 
-/* Navegación mediante teclado */
+/* Títulos principales */
 
-.site-nav .site-nav-main > a:focus-visible {
-  outline: 2px solid var(--color-foco);
-  outline-offset: 4px;
-  border-radius: 3px;
-}
-
-
-/* --------------------------------------------------
-   10.3. TÍTULOS PRINCIPALES
-   -------------------------------------------------- */
-
-/* Títulos de las cuatro páginas */
-
-.markdown-body .bloque-horizontal h1.bloque-titulo,
-.markdown-body .cv-page .cv-header h1,
-.markdown-body .pub-content > h1,
-.markdown-body .site-nav ~ h1 {
-
-  color: var(--color-titulo) !important;
-
+.markdown-body h1 {
+  color: var(--color-titulo);
   font-weight: 700;
-
   border-bottom: none;
   padding-bottom: 0;
-
 }
 
-
-/* Línea decorativa debajo del título */
-
-.markdown-body .bloque-horizontal h1.bloque-titulo::after,
-.markdown-body .cv-page .cv-header h1::after,
-.markdown-body .pub-content > h1::after,
-.markdown-body .site-nav ~ h1::after {
-
+.markdown-body h1::after {
   content: "";
-
   display: block;
-
   width: 50px;
   height: 3px;
-
-  background-color: var(--color-enlace);
-
-  border-radius: 3px;
-
   margin-top: 12px;
-
+  background: var(--color-activo);
+  border-radius: 2px;
 }
 
 
-/* --------------------------------------------------
-   10.4. SUBTÍTULOS
-   -------------------------------------------------- */
+/* Subtítulos */
 
-.markdown-body .site-nav ~ h2,
-.markdown-body .pub-content > h2,
-.markdown-body .bloque-horizontal h2.bloque-titulo,
-.markdown-body .cv-page .cv-card h2 {
-
-  color: var(--color-texto) !important;
-
+.markdown-body h2 {
+  color: var(--color-texto);
   font-weight: 600;
-
   border-bottom: none;
-
 }
 
 
-/* --------------------------------------------------
-   10.5. DISEÑO DE TARJETAS
-   -------------------------------------------------- */
-
-/* Tarjetas de áreas de interés */
-
-.tarjeta-interes {
-  background-color: var(--color-tarjeta);
-  border-color: var(--color-borde);
-}
-
-
-/* Transiciones de las tarjetas */
+/* Transiciones de tarjetas */
 
 .tarjeta-interes,
 .cv-page .cv-card {
-
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
-    border-color 0.2s ease;
-
+    border-color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 
-/* Efectos en dispositivos con cursor */
+/* Efectos al pasar el cursor */
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
 
   .tarjeta-interes:hover,
   .cv-page .cv-card:hover {
-
     transform: translateY(-3px);
-
     box-shadow: var(--sombra-tarjeta);
-
     border-color: var(--color-activo);
+  }
 
+  .tarjeta-interes.activa:hover {
+    box-shadow:
+      0 0 0 1px var(--color-activo),
+      var(--sombra-tarjeta);
   }
 
 }
 
 
-/* --------------------------------------------------
-   10.6. ACCESIBILIDAD
-   -------------------------------------------------- */
-
-/* Respetar las preferencias de movimiento */
+/* Accesibilidad: reducir movimiento */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .site-nav .site-nav-main > a,
   .tarjeta-interes,
-  .cv-page .cv-card {
-
+  .cv-page .cv-card,
+  .site-nav .site-nav-main > a {
     transition: none;
-
   }
 
   .tarjeta-interes:hover,
   .cv-page .cv-card:hover {
-
     transform: none;
-
   }
 
 }
