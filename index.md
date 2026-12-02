@@ -20,16 +20,11 @@
     <h1 class="bloque-titulo">Presentación</h1>
 
     <p>
-      Soy economista y estudiante de maestría en Ciencia de Datos.
-      Además de mi actividad profesional, me interesa desarrollar
-      investigaciones por iniciativa propia, explorando preguntas
-      a partir de datos y fuentes documentales.
+      Soy economista y estudiante de maestría en Ciencia de Datos. Además de mi actividad profesional, me interesa desarrollar investigaciones por iniciativa propia, explorando preguntas a partir de datos y fuentes documentales.
     </p>
 
     <p>
-      En esta página comparto investigaciones en desarrollo,
-      análisis estadísticos y recursos metodológicos,
-      así como exploraciones sobre historia.
+      En esta página comparto investigaciones en desarrollo, análisis estadísticos y recursos metodológicos, así como exploraciones sobre historia.
     </p>
 
   </div>
@@ -123,9 +118,7 @@
     <h3>Economía aplicada y políticas públicas</h3>
 
     <p>
-      Aplicación de métodos económicos y estadísticos
-      al análisis de problemas económicos, al desempeño
-      empresarial y a la evaluación de intervenciones públicas.
+      Aplicación de métodos económicos y estadísticos al análisis de problemas económicos, al desempeño empresarial y a la evaluación de intervenciones públicas.
     </p>
 
     <div class="interes-etiqueta-titulo">
@@ -151,9 +144,7 @@
     <h3>Ciencia de datos y métodos cuantitativos</h3>
 
     <p>
-      Aplicación de métodos estadísticos, econométricos
-      y computacionales para analizar datos y desarrollar
-      investigaciones reproducibles.
+      Aplicación de métodos estadísticos, econométricos y computacionales para analizar datos y desarrollar investigaciones reproducibles.
     </p>
 
     <div class="interes-etiqueta-titulo">
@@ -179,9 +170,7 @@
     <h3>Educación, mercado laboral y salud</h3>
 
     <p>
-      Estudio de las condiciones de acceso a la educación,
-      las características del mercado laboral y los
-      determinantes socioeconómicos de la salud.
+      Estudio de las condiciones de acceso a la educación, las características del mercado laboral y los determinantes socioeconómicos de la salud.
     </p>
 
     <div class="interes-etiqueta-titulo">
