@@ -37,6 +37,42 @@ permalink: /publicaciones/
 
 Esta sección reúne artículos científicos, informes y reportes institucionales, y otras colaboraciones en las que he participado durante mi trayectoria académica y profesional.
 
+<!-- ==================================================
+     FILTRO POR TIPO DE PUBLICACIÓN
+     ================================================== -->
+
+<div class="pub-filter" markdown="0" hidden>
+
+  <label for="pub-tipo">
+    Tipo de publicación
+  </label>
+
+  <select id="pub-tipo" name="pub-tipo">
+
+    <option value="todas" selected>
+      Todas las publicaciones
+    </option>
+
+    <option value="articulos-cientificos">
+      Artículos científicos
+    </option>
+
+    <option value="informes-institucionales">
+      Informes y reportes institucionales
+    </option>
+
+    <option value="colaboraciones">
+      Colaboraciones y contribuciones
+    </option>
+
+  </select>
+
+</div>
+
+<!-- ==================================================
+     ARTÍCULOS CIENTÍFICOS
+     ================================================== -->
+
 ## Artículos científicos
 {: #articulos-cientificos}
 
@@ -64,6 +100,10 @@ Malo Serrano, M., Castillo, N. & **Pajita, D.** (2017).
 
 *Anales de la Facultad de Medicina*, 78(2), pp. 67–72. Universidad Nacional Mayor de San Marcos, Lima, Perú.  
 [Consultar artículo (PDF)](https://www.redalyc.org/pdf/379/37952105011.pdf) · [DOI](https://doi.org/10.15381/anales.v78i2.13213)
+
+<!-- ==================================================
+     INFORMES Y REPORTES INSTITUCIONALES
+     ================================================== -->
 
 ## Informes y reportes institucionales
 {: #informes-institucionales}
@@ -173,6 +213,10 @@ Documentos técnicos en cuya elaboración he participado como parte de equipos d
   </div>
 
 </div>
+
+<!-- ==================================================
+     COLABORACIONES Y CONTRIBUCIONES
+     ================================================== -->
 
 ## Colaboraciones y contribuciones
 {: #colaboraciones}

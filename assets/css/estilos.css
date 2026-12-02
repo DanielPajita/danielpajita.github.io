@@ -662,3 +662,83 @@ hr.investigacion-separador {
   }
 
 }
+
+
+/* ==================================================
+   09. FILTRO POR TIPO DE PUBLICACIÓN
+   ================================================== */
+
+.pub-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 30px;
+}
+
+/* Etiqueta del filtro */
+
+.pub-filter label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Selector de publicaciones */
+
+.pub-filter select {
+  box-sizing: border-box;
+  width: 340px;
+  max-width: 100%;
+  padding: 10px 14px;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  color: var(--color-texto);
+  background-color: var(--color-tarjeta);
+
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+/* Interacción con el selector */
+
+.pub-filter select:hover {
+  border-color: var(--color-activo);
+}
+
+.pub-filter select:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Ocultar elementos que no corresponden al filtro */
+
+.pub-content > [hidden],
+.pub-layout .pub-sidebar[hidden],
+.pub-filter[hidden] {
+  display: none !important;
+}
+
+/* Aprovechar el ancho al seleccionar una categoría */
+
+.pub-layout.pub-layout-filtrado {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 760px) {
+
+  .pub-filter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pub-filter select {
+    width: 100%;
+  }
+
+}
