@@ -196,9 +196,7 @@
     <h3>Investigación histórica</h3>
 
     <p>
-      Estudio de procesos históricos mediante el análisis
-      crítico de fuentes documentales y la incorporación
-      de métodos cuantitativos.
+      Estudio de procesos históricos mediante el análisis crítico de fuentes documentales y la incorporación de métodos cuantitativos.
     </p>
 
     <div class="interes-etiqueta-titulo">
@@ -274,9 +272,7 @@
 
     <strong>Apoyo de inteligencia artificial:</strong>
 
-    Utilizo Codex de OpenAI para desarrollar y revisar código,
-    y Gemini Notebook para consultar documentos extensos
-    de historia, normativa y políticas públicas.
+    Utilizo Codex de OpenAI para desarrollar y revisar código, y Gemini Notebook para consultar documentos extensos de historia, normativa y políticas públicas.
 
   </div>
 
