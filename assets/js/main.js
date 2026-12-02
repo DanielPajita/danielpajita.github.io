@@ -377,14 +377,72 @@
     panel.querySelectorAll(".panel-interes");
 
 
-  // Seleccionar un área de interés
+  // Área de interés seleccionada actualmente
+
+  let interesActivo = null;
+
+
+  // Función para cerrar el panel
+
+  function cerrarPanel() {
+
+    interesActivo = null;
+
+
+    // Desactivar todas las tarjetas
+
+    tarjetas.forEach(function (tarjeta) {
+
+      tarjeta.classList.remove("activa");
+
+      tarjeta.setAttribute(
+        "aria-pressed",
+        "false"
+      );
+
+    });
+
+
+    // Ocultar todos los contenidos
+
+    paneles.forEach(function (elemento) {
+
+      elemento.hidden = true;
+
+    });
+
+
+    // Ocultar el contenedor completo
+
+    panel.hidden = true;
+
+  }
+
+
+  // Función para seleccionar un área de interés
 
   function seleccionarInteres(tarjeta) {
 
     const interes = tarjeta.dataset.interes;
 
 
-    // Actualizar las tarjetas
+    // Cerrar si se selecciona nuevamente la misma tarjeta
+
+    if (interesActivo === interes) {
+
+      cerrarPanel();
+
+      return;
+
+    }
+
+
+    // Registrar el área seleccionada
+
+    interesActivo = interes;
+
+
+    // Actualizar el estado de las tarjetas
 
     tarjetas.forEach(function (elemento) {
 
@@ -403,7 +461,7 @@
     });
 
 
-    // Mostrar el panel correspondiente
+    // Mostrar únicamente el panel correspondiente
 
     paneles.forEach(function (elemento) {
 
@@ -411,6 +469,11 @@
         elemento.id !== "panel-" + interes;
 
     });
+
+
+    // Mostrar el contenedor del panel
+
+    panel.hidden = false;
 
   }
 
@@ -428,12 +491,8 @@
   });
 
 
-  // Selección inicial
+  // Estado inicial: todas las tarjetas desactivadas
 
-  if (tarjetas.length > 0) {
-
-    seleccionarInteres(tarjetas[0]);
-
-  }
+  cerrarPanel();
 
 })();

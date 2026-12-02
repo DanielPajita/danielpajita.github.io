@@ -1,4 +1,3 @@
-
 ---
 ---
 
@@ -49,10 +48,10 @@
   <!-- Economía aplicada y políticas públicas -->
 
   <button type="button"
-          class="tarjeta-interes activa"
+          class="tarjeta-interes"
           data-interes="economia"
           aria-controls="panel-economia"
-          aria-pressed="true">
+          aria-pressed="false">
 
     <span class="perfil-icono" aria-hidden="true">📈</span>
 
@@ -112,11 +111,14 @@
      PANEL DINÁMICO
      ================================================== -->
 
-<div class="perfil-panel" id="perfil-panel" aria-live="polite">
+<div class="perfil-panel"
+     id="perfil-panel"
+     aria-live="polite"
+     hidden>
 
   <!-- Panel: Economía aplicada y políticas públicas -->
 
-  <section class="panel-interes" id="panel-economia">
+  <section class="panel-interes" id="panel-economia" hidden>
 
     <h3>Economía aplicada y políticas públicas</h3>
 
