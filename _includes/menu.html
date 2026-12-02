@@ -1,20 +1,54 @@
 <!-- Estilos compartidos de la página -->
+
 <link rel="stylesheet" href="{{ '/assets/css/estilos.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+
+<!-- Identificar la página actual -->
+
+{% assign ruta_actual = page.url | replace: 'index.html', '' %}
+
 
 <nav class="site-nav" aria-label="Navegación principal">
 
   <!-- Navegación principal -->
+
   <div class="site-nav-main">
 
-    <a href="{{ '/' | relative_url }}">Mi perfil</a>
+    <a href="{{ '/' | relative_url }}"
+       {% if ruta_actual == '/' %}
+         class="nav-active"
+         aria-current="page"
+       {% endif %}>
+      Mi perfil
+    </a>
 
-    <a href="{{ '/cv/' | relative_url }}">CV</a>
+    <a href="{{ '/cv/' | relative_url }}"
+       {% if ruta_actual == '/cv/' %}
+         class="nav-active"
+         aria-current="page"
+       {% endif %}>
+      CV
+    </a>
 
-    <a href="{{ '/publicaciones/' | relative_url }}">Publicaciones</a>
+    <a href="{{ '/publicaciones/' | relative_url }}"
+       {% if ruta_actual == '/publicaciones/' %}
+         class="nav-active"
+         aria-current="page"
+       {% endif %}>
+      Publicaciones
+    </a>
 
-    <a href="{{ '/investigacion/' | relative_url }}">Investigación</a>
+    <a href="{{ '/investigacion/' | relative_url }}"
+       {% if ruta_actual == '/investigacion/' %}
+         class="nav-active"
+         aria-current="page"
+       {% endif %}>
+      Investigación
+    </a>
+
 
     <!-- Cambio de tema -->
+
     <button id="theme-toggle"
             type="button"
             aria-label="Activar modo oscuro"
@@ -24,30 +58,38 @@
 
   </div>
 
+
   <!-- Perfiles profesionales -->
+
   <div class="site-nav-social">
 
     <a href="https://github.com/DanielPajita"
        aria-label="GitHub"
        title="GitHub">
+
       <img src="{{ '/imagenes/github.svg' | relative_url }}"
            alt="GitHub"
            width="24"
            height="24">
+
     </a>
 
     <a href="https://www.linkedin.com/in/daniel-leandro-pajita-dominguez-93657a265/"
        aria-label="LinkedIn"
        title="LinkedIn">
+
       <img src="{{ '/imagenes/linkedin.svg' | relative_url }}"
            alt="LinkedIn"
            width="24"
            height="24">
+
     </a>
 
   </div>
 
 </nav>
 
-<!-- Interactividad: modo claro/oscuro -->
+
+<!-- Funcionalidades e interactividad -->
+
 <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
