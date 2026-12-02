@@ -3,56 +3,47 @@
 
 {% include menu.html %}
 
-<div style="display: flex; align-items: flex-start; gap: 25px; flex-wrap: wrap; margin: 25px 0;">
+<div class="bloque-horizontal">
 
   <img src="imagenes/foto_perfil.jpg"
        alt="Fotografía de perfil"
        width="150"
        height="150"
-       style="border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+       class="perfil-foto">
 
-  <div style="flex: 1; min-width: 260px;">
-    <h1 style="margin-top: 0;">Presentación</h1>
+  <div class="bloque-texto">
+
+    <h1 class="bloque-titulo">Presentación</h1>
 
     <p>Soy economista y estudiante de maestría en Ciencia de Datos. Además de mi actividad profesional, me interesa desarrollar investigaciones por iniciativa propia, explorando preguntas a partir de datos y fuentes documentales.</p>
 
     <p>En esta página comparto investigaciones en desarrollo, análisis estadísticos y recursos metodológicos, así como exploraciones sobre historia.</p>
+
   </div>
 
 </div>
 
 <h2>Áreas de interés</h2>
 
-<div style="display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 15px;
-            margin: 20px 0 30px 0;">
+<div class="perfil-intereses">
 
-  <div style="border: 1px solid #8b949e;
-              border-radius: 10px;
-              padding: 18px;">
-    <div style="font-size: 30px; margin-bottom: 10px;">📈</div>
+  <div class="tarjeta-interes">
+    <div class="perfil-icono">📈</div>
     <strong>Economía aplicada y políticas públicas</strong>
   </div>
 
-  <div style="border: 1px solid #8b949e;
-              border-radius: 10px;
-              padding: 18px;">
-    <div style="font-size: 30px; margin-bottom: 10px;">💻</div>
+  <div class="tarjeta-interes">
+    <div class="perfil-icono">💻</div>
     <strong>Ciencia de datos y métodos cuantitativos</strong>
   </div>
 
-  <div style="border: 1px solid #8b949e;
-              border-radius: 10px;
-              padding: 18px;">
-    <div style="font-size: 30px; margin-bottom: 10px;">🎓</div>
+  <div class="tarjeta-interes">
+    <div class="perfil-icono">🎓</div>
     <strong>Educación, mercado laboral y salud</strong>
   </div>
 
-  <div style="border: 1px solid #8b949e;
-              border-radius: 10px;
-              padding: 18px;">
-    <div style="font-size: 30px; margin-bottom: 10px;">📜</div>
+  <div class="tarjeta-interes">
+    <div class="perfil-icono">📜</div>
     <strong>Investigación histórica</strong>
   </div>
 
@@ -60,7 +51,7 @@
 
 ## Herramientas de trabajo
 
-<div style="display: flex; align-items: center; gap: 25px; flex-wrap: wrap; margin: 15px 0 25px 0;">
+<div class="perfil-herramientas">
 
   <img src="imagenes/python.svg"
        alt="Python"
@@ -82,9 +73,9 @@
 
 </div>
 
-<div style="display: flex; align-items: center; gap: 15px; margin: 15px 0 25px 0;">
+<div class="perfil-ia">
 
-  <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+  <div class="perfil-ia-iconos">
 
     <img src="imagenes/openai.svg"
          alt="OpenAI"
@@ -100,9 +91,11 @@
 
   </div>
 
-  <div style="flex: 1; min-width: 0;">
+  <div class="perfil-ia-texto">
+
     <strong>Apoyo de inteligencia artificial:</strong>
     Utilizo Codex de OpenAI para desarrollar y revisar código, y Gemini Notebook para consultar documentos extensos de historia, normativa y políticas públicas.
+
   </div>
 
 </div>

@@ -9,17 +9,17 @@ permalink: /investigacion/
 
 Aquí comparto investigaciones que desarrollo por interés propio, para explorar distintos temas y preguntas, sin que necesariamente estén orientadas a una publicación académica.
 
-<div style="display: flex; align-items: flex-start; gap: 25px; flex-wrap: wrap; margin: 25px 0;">
+<div class="bloque-horizontal">
 
   <img src="{{ '/imagenes/Educación universitaria en el Perú.jfif' | relative_url }}"
        alt="Educación universitaria en el Perú"
        title="Educación universitaria en el Perú"
        width="190"
-       style="max-width: 100%; height: auto; border-radius: 8px; flex-shrink: 0;">
+       class="investigacion-imagen">
 
-  <div style="flex: 1; min-width: 260px;">
+  <div class="bloque-texto">
 
-    <h2 style="margin-top: 0;">Educación universitaria en el Perú</h2>
+    <h2 class="bloque-titulo">Educación universitaria en el Perú</h2>
 
     <p>
       Análisis de las transformaciones de la población universitaria
@@ -37,19 +37,19 @@ Aquí comparto investigaciones que desarrollo por interés propio, para explorar
 
 </div>
 
-<hr style="border: 0; border-top: 1px solid #ddd; margin: 30px 0;">
+<hr class="investigacion-separador">
 
-<div style="display: flex; align-items: flex-start; gap: 25px; flex-wrap: wrap; margin: 25px 0;">
+<div class="bloque-horizontal">
 
   <img src="{{ '/imagenes/Montoneras en la independencia en el Perú.jfif' | relative_url }}"
        alt="Montoneras en la independencia del Perú"
        title="Montoneras en la independencia del Perú"
        width="190"
-       style="max-width: 100%; height: auto; border-radius: 8px; flex-shrink: 0;">
+       class="investigacion-imagen">
 
-  <div style="flex: 1; min-width: 260px;">
+  <div class="bloque-texto">
 
-    <h2 style="margin-top: 0;">Guerrillas y montoneras en la independencia del Perú</h2>
+    <h2 class="bloque-titulo">Guerrillas y montoneras en la independencia del Perú</h2>
 
     <p>
       Exploración histórica sobre la participación de guerrillas y
